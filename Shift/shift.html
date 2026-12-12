@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shift</title>
+<style>
+  /* ============================================================
+     THIS IS WHERE THE DESIGN GOES.
+     Right now it is intentionally plain: black page, white text,
+     gray buttons. Everything below is yours to redesign.
+
+     Ideas to try: change colors, fonts, sizes, spacing,
+     rounded corners (border-radius), shadows (box-shadow).
+     ============================================================ */
+
+  body {
+    background: #000000;   /* TRY CHANGING THIS: page background */
+    color: #ffffff;        /* TRY CHANGING THIS: text color */
+    font-family: monospace; /* TRY CHANGING THIS: try Arial, Georgia, cursive */
+    margin: 0;
+    padding: 40px;
+  }
+
+  h1 {
+    font-size: 32px;       /* TRY CHANGING THIS: title size */
+    letter-spacing: 2px;
+  }
+
+  input {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid #444444; /* TRY CHANGING THIS: box outline */
+    padding: 10px;
+    width: 240px;
+    font-size: 16px;
+  }
+
+  button {
+    background: #333333;   /* TRY CHANGING THIS: button color */
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #555555;   /* color when the mouse is over a button */
+  }
+
+  li {
+    margin: 8px 0;
+    font-size: 18px;
+  }
+
+  li button {
+    margin-left: 10px;
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  #empty {
+    color: #666666;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============================================================
+       THIS IS THE STRUCTURE OF THE PAGE (the HTML).
+       The words people see live here between the tags.
+       ============================================================ -->
+
+  <h1>shift</h1> <!-- TRY CHANGING THIS: the title -->
+
+  <p id="empty">No tasks yet. Add one below.</p>
+
+  <ul id="list"></ul>
+
+  <input id="newTask" type="text" placeholder="type a task">
+  <button id="addBtn">Add</button> <!-- TRY CHANGING THIS: button label -->
+
+<script>
+  // ============================================================
+  // THIS IS WHAT MAKES THE PAGE DO SOMETHING (JavaScript).
+  // It is a working to-do list: type a task, press Add,
+  // and it appears. Press x to remove it.
+  // You do not need to change anything here to design the page.
+  // ============================================================
+
+  const input = document.getElementById("newTask");
+  const list = document.getElementById("list");
+  const empty = document.getElementById("empty");
+
+  function refreshEmptyMessage() {
+    empty.style.display = list.children.length === 0 ? "block" : "none";
+  }
+
+  function addTask() {
+    const text = input.value.trim();
+    if (text === "") return;
+
+    const item = document.createElement("li");
+    item.textContent = text + " ";
+
+    const remove = document.createElement("button");
+    remove.textContent = "x";
+    remove.onclick = function () {
+      item.remove();
+      refreshEmptyMessage();
+    };
+
+    item.appendChild(remove);
+    list.appendChild(item);
+    input.value = "";
+    input.focus();
+    refreshEmptyMessage();
+  }
+
+  document.getElementById("addBtn").onclick = addTask;
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") addTask();
+  });
+
+  refreshEmptyMessage();
+</script>
+
+</body>
+</html>
